@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Версии RevitViewPlace · NORDFOX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-setup">
+
+  <header class="site-header">
+    <div class="pilot-banner">Пилот · Revit 2021/2022 · v0.3.2 (07.12.2026) · пакеты на Яндекс.Диске</div>
+    <nav class="site-nav">
+      <div class="wrap site-nav-inner">
+        <a class="site-brand" href="index.html">RevitViewPlace</a>
+        <a class="site-nav-cta" href="index.html#install">Как установить</a>
+      </div>
+    </nav>
+    <nav class="site-tabs" aria-label="Разделы сайта">
+      <div class="wrap site-tabs-inner site-tabs-4">
+        <a class="tab-setup" href="index.html">
+          <span class="tab-name">Настройка</span>
+          <span class="tab-desc">Установка и проект</span>
+        </a>
+        <a class="tab-kmd" href="kmd.html">
+          <span class="tab-name">КМД</span>
+          <span class="tab-desc">Команды листов и видов</span>
+        </a>
+        <a class="tab-km" href="km.html">
+          <span class="tab-name">КМ</span>
+          <span class="tab-desc">Кронштейны и кассеты</span>
+        </a>
+        <a class="tab-ver is-current" href="versions.html" aria-current="page">
+          <span class="tab-name">Версии</span>
+          <span class="tab-desc">Скачать пакет</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Надстройка для Autodesk Revit · <a href="https://nordfox.ru/" style="color:#fff;opacity:.9">NORDFOX</a></p>
+      <h1>Версии</h1>
+      <p class="lead">Скачайте zip своего Revit с этой страницы. Файлы лежат на Яндекс.Диске; кнопка начинает загрузку сразу. Перед заменой файлов закройте Revit полностью.</p>
+      <div class="hero-stats" id="current-downloads" hidden>
+        <div class="stat">
+          <span class="stat-label">Текущая</span>
+          <em id="current-version-label">—</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="doc-shell">
+    <div class="wrap doc-layout">
+      <aside class="doc-toc" aria-label="Версии">
+        <p class="doc-toc-title">Эта страница</p>
+        <nav class="doc-toc-nav">
+          <a href="#current">Текущая</a>
+          <a href="#packages">Все пакеты</a>
+          <a href="#after">После загрузки</a>
+        </nav>
+        <p class="doc-toc-title">Дальше</p>
+        <nav class="doc-toc-nav">
+          <a href="index.html#install">Установка</a>
+          <a href="kmd.html">КМД</a>
+          <a href="km.html">КМ</a>
+        </nav>
+      </aside>
+      <div class="doc-main">
+
+        <section class="section" id="current">
+          <div class="wrap">
+            <p class="section-kicker">Поставить сейчас</p>
+            <h2>Текущая сборка</h2>
+            <div id="current-cards" class="ver-current-grid"></div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="packages">
+          <div class="wrap">
+            <p class="section-kicker">Архив</p>
+            <h2>Все пакеты</h2>
+            <div id="version-list" class="plane-diagram"></div>
+            <p id="version-status" class="note" hidden></p>
+          </div>
+        </section>
+
+        <section class="section" id="after">
+          <div class="wrap">
+            <h2>После загрузки</h2>
+            <ol class="steps">
+              <li>Закройте Revit полностью.</li>
+              <li>Распакуйте zip и скопируйте содержимое в папку Addins нужного года. Куда именно — на странице <a href="index.html#install">Установка</a>.</li>
+              <li>Откройте Revit снова. Новая сборка подхватывается только после полного перезапуска.</li>
+            </ol>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>RevitViewPlace · <a href="https://nordfox.ru/">NORDFOX</a> · <a href="index.html">Настройка</a> · <a href="kmd.html">КМД</a> · <a href="km.html">КМ</a> · <a href="versions.html">Версии</a></p>
+      <p class="footer-meta">Сайт: <a href="https://alexpror.github.io/revit_view_place_demo/versions.html">alexpror.github.io/revit_view_place_demo/versions.html</a></p>
+    </div>
+  </footer>
+
+  <script src="versions.js"></script>
+  <script>
+    (function () {
+      var listRoot = document.getElementById("version-list");
+      var cardsRoot = document.getElementById("current-cards");
+      var status = document.getElementById("version-status");
+      var currentLabel = document.getElementById("current-version-label");
+      var currentDownloads = document.getElementById("current-downloads");
+      var rows = window.NF_VERSIONS || [];
+
+      if (!rows.length) {
+        cardsRoot.innerHTML = "<p class=\"note\">Пакеты ещё не выложены.</p>";
+        listRoot.innerHTML = "<p>Пакеты ещё не выложены. Когда автор опубликует сборку, она появится в этой таблице.</p>";
+        return;
+      }
+
+      var currentRows = rows.filter(function (row) { return row.current; });
+      if (!currentRows.length) currentRows = rows.slice(0, 2);
+
+      if (currentLabel && currentRows[0]) {
+        currentLabel.textContent = "v" + (currentRows[0].version || "");
+        currentDownloads.hidden = false;
+      }
+
+      cardsRoot.innerHTML = currentRows.map(function (row, index) {
+        var globalIndex = rows.indexOf(row);
+        return "<article class=\"ver-card\">" +
+          "<p class=\"ver-card-kicker\">Revit " + escapeHtml(row.revit || "") + "</p>" +
+          "<h3>v" + escapeHtml(row.version || "") + "</h3>" +
+          "<p class=\"card-text\">" + escapeHtml(row.notes || "") + "</p>" +
+          "<p class=\"note\">" + escapeHtml(row.date || "") + "</p>" +
+          "<button type=\"button\" class=\"ver-dl\" data-index=\"" + globalIndex + "\">Скачать для " + escapeHtml(row.revit || "") + "</button>" +
+          "</article>";
+      }).join("");
+
+      var html = "<table><thead><tr><th>Дата</th><th>Версия</th><th>Revit</th><th>Что изменилось</th><th></th></tr></thead><tbody>";
+      rows.forEach(function (row, index) {
+        var current = row.current ? " <span class=\"status-pill\">текущая</span>" : "";
+        html += "<tr>" +
+          "<td>" + escapeHtml(row.date || "") + "</td>" +
+          "<td>" + escapeHtml(row.version || "") + current + "</td>" +
+          "<td>" + escapeHtml(row.revit || "") + "</td>" +
+          "<td>" + escapeHtml(row.notes || "") + "</td>" +
+          "<td><button type=\"button\" class=\"ver-dl\" data-index=\"" + index + "\">Скачать</button></td>" +
+          "</tr>";
+      });
+      html += "</tbody></table>";
+      listRoot.innerHTML = html;
+
+      document.addEventListener("click", function (event) {
+        var button = event.target.closest(".ver-dl");
+        if (!button) return;
+        var row = rows[Number(button.getAttribute("data-index"))];
+        downloadPackage(row, button);
+      });
+
+      function downloadPackage(row, button) {
+        var href = (row && row.href || "").trim();
+        if (!isPublicDiskLink(href)) {
+          showStatus("У этой строки нет публичной ссылки Диска. Нужна ссылка вида disk.yandex.ru/d/… или /i/…");
+          return;
+        }
+        button.disabled = true;
+        showStatus("Запрашиваем файл на Диске…");
+        var api = "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=" +
+          encodeURIComponent(href);
+        fetch(api)
+          .then(function (response) {
+            if (!response.ok) throw new Error("status " + response.status);
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data || !data.href) throw new Error("no href");
+            showStatus("Загрузка началась. Если браузер её не показал, откройте файл на Диске.");
+            window.location.href = data.href;
+          })
+          .catch(function () {
+            showStatus("Прямая загрузка не открылась. Открыта страница файла на Диске — нажмите там «Скачать».");
+            window.open(href, "_blank", "noopener");
+          })
+          .then(function () {
+            button.disabled = false;
+          });
+      }
+
+      function isPublicDiskLink(href) {
+        return /^https:\/\/(disk\.yandex\.(ru|com)|yadi\.sk)\/(d|i)\//i.test(href);
+      }
+
+      function showStatus(text) {
+        status.hidden = false;
+        status.textContent = text;
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+    })();
+  </script>
+</body>
+</html>

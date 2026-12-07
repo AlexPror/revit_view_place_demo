@@ -91,7 +91,55 @@ strong { font-weight: 500; }
 .site-tabs-inner.site-tabs-3 {
   grid-template-columns: 1fr 1fr 1fr;
 }
-.site-tabs-3 .tab-name { font-size: 1.05rem; }
+.site-tabs-inner.site-tabs-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.site-tabs-3 .tab-name,
+.site-tabs-4 .tab-name { font-size: 1.05rem; }
+
+.ver-dl {
+  appearance: none;
+  border: 0;
+  background: var(--nf-blue);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.ver-dl:hover { background: var(--nf-blue-dark); }
+.ver-dl:disabled { opacity: 0.55; cursor: wait; }
+#version-list { overflow-x: auto; }
+#version-list td:last-child { white-space: nowrap; }
+
+.ver-current-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.ver-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+}
+.ver-card-kicker {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nf-blue);
+  font-weight: 600;
+}
+.ver-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+}
+.ver-card .card-text { margin-bottom: 8px; }
+.ver-card .ver-dl { margin-top: 14px; }
+@media (max-width: 720px) {
+  .ver-current-grid { grid-template-columns: 1fr; }
+}
 .site-tabs a {
   display: flex;
   flex-direction: column;
