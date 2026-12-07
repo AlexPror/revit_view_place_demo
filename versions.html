@@ -43,7 +43,7 @@
     <div class="wrap">
       <p class="eyebrow">Надстройка для Autodesk Revit · <a href="https://nordfox.ru/" style="color:#fff;opacity:.9">NORDFOX</a></p>
       <h1>Версии</h1>
-      <p class="lead">Скачайте zip своего Revit с этой страницы. Файлы лежат на Яндекс.Диске; кнопка начинает загрузку сразу. Перед заменой файлов закройте Revit полностью.</p>
+      <p class="lead">Выберите свой Revit. Откроется страница файла на Яндекс.Диске — нажмите там <strong>Скачать</strong>. Перед заменой файлов закройте Revit полностью.</p>
       <div class="hero-stats" id="current-downloads" hidden>
         <div class="stat">
           <span class="stat-label">Текущая</span>
@@ -76,6 +76,7 @@
             <p class="section-kicker">Поставить сейчас</p>
             <h2>Текущая сборка</h2>
             <div id="current-cards" class="ver-current-grid"></div>
+            <p class="note" style="margin-top: 14px;">Кнопка открывает публичную страницу zip на Диске. Вход в аккаунт не нужен.</p>
           </div>
         </section>
 
@@ -84,7 +85,6 @@
             <p class="section-kicker">Архив</p>
             <h2>Все пакеты</h2>
             <div id="version-list" class="plane-diagram"></div>
-            <p id="version-status" class="note" hidden></p>
           </div>
         </section>
 
@@ -115,7 +115,6 @@
     (function () {
       var listRoot = document.getElementById("version-list");
       var cardsRoot = document.getElementById("current-cards");
-      var status = document.getElementById("version-status");
       var currentLabel = document.getElementById("current-version-label");
       var currentDownloads = document.getElementById("current-downloads");
       var rows = window.NF_VERSIONS || [];
@@ -134,74 +133,43 @@
         currentDownloads.hidden = false;
       }
 
-      cardsRoot.innerHTML = currentRows.map(function (row, index) {
-        var globalIndex = rows.indexOf(row);
+      cardsRoot.innerHTML = currentRows.map(function (row) {
         return "<article class=\"ver-card\">" +
           "<p class=\"ver-card-kicker\">Revit " + escapeHtml(row.revit || "") + "</p>" +
           "<h3>v" + escapeHtml(row.version || "") + "</h3>" +
           "<p class=\"card-text\">" + escapeHtml(row.notes || "") + "</p>" +
           "<p class=\"note\">" + escapeHtml(row.date || "") + "</p>" +
-          "<button type=\"button\" class=\"ver-dl\" data-index=\"" + globalIndex + "\">Скачать для " + escapeHtml(row.revit || "") + "</button>" +
+          downloadLink(row, "Скачать для " + (row.revit || "")) +
           "</article>";
       }).join("");
 
       var html = "<table><thead><tr><th>Дата</th><th>Версия</th><th>Revit</th><th>Что изменилось</th><th></th></tr></thead><tbody>";
-      rows.forEach(function (row, index) {
+      rows.forEach(function (row) {
         var current = row.current ? " <span class=\"status-pill\">текущая</span>" : "";
         html += "<tr>" +
           "<td>" + escapeHtml(row.date || "") + "</td>" +
           "<td>" + escapeHtml(row.version || "") + current + "</td>" +
           "<td>" + escapeHtml(row.revit || "") + "</td>" +
           "<td>" + escapeHtml(row.notes || "") + "</td>" +
-          "<td><button type=\"button\" class=\"ver-dl\" data-index=\"" + index + "\">Скачать</button></td>" +
+          "<td>" + downloadLink(row, "Скачать") + "</td>" +
           "</tr>";
       });
       html += "</tbody></table>";
       listRoot.innerHTML = html;
 
-      document.addEventListener("click", function (event) {
-        var button = event.target.closest(".ver-dl");
-        if (!button) return;
-        var row = rows[Number(button.getAttribute("data-index"))];
-        downloadPackage(row, button);
-      });
-
-      function downloadPackage(row, button) {
+      // Обычная публичная ссылка Диска. Временный downloader.disk.yandex.ru
+      // в той же вкладке часто даёт ERR_INVALID_RESPONSE.
+      function downloadLink(row, label) {
         var href = (row && row.href || "").trim();
         if (!isPublicDiskLink(href)) {
-          showStatus("У этой строки нет публичной ссылки Диска. Нужна ссылка вида disk.yandex.ru/d/… или /i/…");
-          return;
+          return "<span class=\"note\">нет ссылки</span>";
         }
-        button.disabled = true;
-        showStatus("Запрашиваем файл на Диске…");
-        var api = "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=" +
-          encodeURIComponent(href);
-        fetch(api)
-          .then(function (response) {
-            if (!response.ok) throw new Error("status " + response.status);
-            return response.json();
-          })
-          .then(function (data) {
-            if (!data || !data.href) throw new Error("no href");
-            showStatus("Загрузка началась. Если браузер её не показал, откройте файл на Диске.");
-            window.location.href = data.href;
-          })
-          .catch(function () {
-            showStatus("Прямая загрузка не открылась. Открыта страница файла на Диске — нажмите там «Скачать».");
-            window.open(href, "_blank", "noopener");
-          })
-          .then(function () {
-            button.disabled = false;
-          });
+        return "<a class=\"ver-dl\" href=\"" + escapeHtml(href) +
+          "\" target=\"_blank\" rel=\"noopener\">" + escapeHtml(label) + "</a>";
       }
 
       function isPublicDiskLink(href) {
         return /^https:\/\/(disk\.yandex\.(ru|com)|yadi\.sk)\/(d|i)\//i.test(href);
-      }
-
-      function showStatus(text) {
-        status.hidden = false;
-        status.textContent = text;
       }
 
       function escapeHtml(value) {
