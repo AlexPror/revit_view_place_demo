@@ -98,17 +98,17 @@ strong { font-weight: 500; }
 .site-tabs-4 .tab-name { font-size: 1.05rem; }
 
 .ver-dl {
-  appearance: none;
+  display: inline-block;
   border: 0;
   background: var(--nf-blue);
   color: #fff;
+  text-decoration: none;
   font: inherit;
   font-size: 0.9rem;
   padding: 8px 14px;
   cursor: pointer;
 }
-.ver-dl:hover { background: var(--nf-blue-dark); }
-.ver-dl:disabled { opacity: 0.55; cursor: wait; }
+.ver-dl:hover { background: var(--nf-blue-dark); color: #fff; }
 #version-list { overflow-x: auto; }
 #version-list td:last-child { white-space: nowrap; }
 
