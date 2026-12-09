@@ -3,21 +3,36 @@
 // Годится https://disk.yandex.ru/d/… или https://disk.yandex.ru/i/…
 // Не годится https://disk.yandex.ru/client/disk/… — эту страницу видите только вы.
 // Новую сборку добавляйте первой строкой. current: true — у строк, которые ставить сейчас.
-// v0.3.4 ZIP уже в dist/; после выкладки на Диск — заменить href и current.
 window.NF_VERSIONS = [
+  {
+    date: "2026-12-09",
+    version: "0.3.4",
+    revit: "2022",
+    current: true,
+    notes: "Экспорт PDF: выбор отдельных листов, окно прогресса и «Остановить» после текущего листа.",
+    href: "https://disk.yandex.ru/d/wjZLoheDKTJNxQ"
+  },
+  {
+    date: "2026-12-09",
+    version: "0.3.4",
+    revit: "2021",
+    current: true,
+    notes: "Тот же пакет для Revit 2021.",
+    href: "https://disk.yandex.ru/d/AtOEQgm5zov8Ng"
+  },
   {
     date: "2026-12-07",
     version: "0.3.3",
     revit: "2022",
-    current: true,
-    notes: "Листы профилей: один профиль на лист; короткие подписи видов. (v0.3.4 — выбор листов PDF + прогресс/стоп: в dist, ссылку Диска добавить после «Поделиться».)",
+    current: false,
+    notes: "Листы профилей: один профиль на лист; короткие подписи видов.",
     href: "https://disk.yandex.ru/d/6YwEr8o4TpICEg"
   },
   {
     date: "2026-12-07",
     version: "0.3.3",
     revit: "2021",
-    current: true,
+    current: false,
     notes: "Тот же пакет для Revit 2021.",
     href: "https://disk.yandex.ru/d/AN_3TDDl0myRuA"
   },
