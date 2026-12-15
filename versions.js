@@ -11,7 +11,7 @@ window.NF_VERSIONS = [
     revit: "2022",
     current: true,
     notes: "15.12: замечания Кристина/Валерия — подписи на листе, BindingLine, ProfilesCorner Back+закладные, Быстрые (контуры/М 1:N/отображение), позиции со спеки и узлы на лист, автонумерация a×b, оверлей плоскостей. Align+Lock — на странице КМД.",
-    href: ""
+    href: "https://disk.yandex.ru/d/HegW63gcod6WYQ"
   },
   {
     date: "2026-12-15",
@@ -19,7 +19,7 @@ window.NF_VERSIONS = [
     revit: "2021",
     current: true,
     notes: "Тот же пакет для Revit 2021.",
-    href: ""
+    href: "https://disk.yandex.ru/d/UuaJZG49Abto6g"
   },
   {
     date: "2026-12-09",
