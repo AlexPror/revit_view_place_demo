@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
@@ -10,7 +10,7 @@
 <body class="page-kmd">
 
   <header class="site-header">
-    <div class="pilot-banner">Пилот · Revit 2021/2022 · v0.3.4 (09.12.2026) · КМД + оформление + параметры спецификации</div>
+    <div class="pilot-banner">Пилот · Revit 2021/2022 · v0.3.5 (15.12.2026) · КМД + оформление + плоскости + параметры спецификации</div>
     <nav class="site-nav">
       <div class="wrap site-nav-inner">
         <a class="site-brand" href="index.html">RevitViewPlace</a>
@@ -108,7 +108,7 @@
     <div class="wrap">
       <p class="section-kicker">Вся лента NORDFOX</p>
       <h2>Карта кнопок</h2>
-      <p class="lead-section">Все команды полного пакета v0.3.4. Панель <strong>КМ</strong> разобрана на странице <a href="km.html">КМ</a>; остальное — на этой.</p>
+      <p class="lead-section">Все команды полного пакета v0.3.5. Панель <strong>КМ</strong> разобрана на странице <a href="km.html">КМ</a>; остальное — на этой.</p>
       <div class="plane-diagram">
         <table>
           <thead>
@@ -120,6 +120,22 @@
               <td>Листы КМД</td>
               <td>Комплект листов модуля / панели / профилей</td>
               <td><a href="#cmd-sheets">ниже</a></td>
+            </tr>
+            <tr>
+              <td rowspan="3">Быстрые</td>
+              <td>Контуры вкл/выкл</td>
+              <td>Native + ГОСТ-контуры разрезов на листе</td>
+              <td><a href="#quick-toggles">ниже</a></td>
+            </tr>
+            <tr>
+              <td>М 1:N вкл/выкл</td>
+              <td>Строка масштаба на подписях листа</td>
+              <td><a href="#quick-toggles">ниже</a></td>
+            </tr>
+            <tr>
+              <td>Отображение вида</td>
+              <td>Каркас ↔ плоские цвета (не iso)</td>
+              <td><a href="#quick-toggles">ниже</a></td>
             </tr>
             <tr>
               <td rowspan="6">Правка видов</td>
@@ -201,7 +217,7 @@
               <td><a href="#module">ниже</a></td>
             </tr>
             <tr>
-              <td rowspan="5">Анализ</td>
+              <td rowspan="6">Анализ</td>
               <td>Анализ видов</td>
               <td>CSV видов проекта</td>
               <td><a href="#analyze-views">ниже</a></td>
@@ -215,6 +231,11 @@
               <td>Анализ проекта</td>
               <td>Инвентарь семейств, КМ, выносок</td>
               <td><a href="#analyze-project">ниже</a></td>
+            </tr>
+            <tr>
+              <td>Плоскости</td>
+              <td>Оверлей named planes на активном виде</td>
+              <td><a href="#named-plane-overlay">ниже</a></td>
             </tr>
             <tr>
               <td>Параметры спецификации</td>
@@ -409,6 +430,13 @@
         </table>
       </div>
       <p class="note">Для листов достаточно пары <code>profil vertikalnyi centr</code> (на стойке) + <code>profil gorizontalnyi centr</code> (на раме/модуле). Без них листы всё равно выходят по геометрии. Для профилей буквы и номера в имени обычно не нужны.</p>
+
+      <div class="callout">
+        <h4>Угловой модуль</h4>
+        <p><code>left</code> / <code>right</code> — <strong>всегда с индексом крыла</strong>: <code>obolochka 1 left</code>, <code>obolochka 2 right</code>. Вид 1 → индекс 1, Вид 2 → индекс 2.</p>
+        <p><code>top</code> / <code>bottom</code> — с индексом, если высоты крыльев разные; общее <code>obolochka top</code> допустимо, если плоскость одна на оба крыла.</p>
+        <p>В семействе: <strong>Align + Lock</strong> плоскости к грани тела (flush). Проверка: <strong>Анализ → Плоскости</strong> на активном виде.</p>
+      </div>
 
       <div class="callout">
         <h4>Как читать имя плоскости</h4>
@@ -954,8 +982,33 @@
     <header class="cmd-block-head">
       <p class="cmd-block-kicker">NORDFOX → Анализ</p>
       <p class="cmd-block-title">Анализ и экспорт PDF</p>
-      <p class="cmd-block-lead">Выгрузки в <code>Документы\NORDFOX\RevitViewPlace\exports</code>. Анализ — для проверки модели; параметры спецификации — правка К.з.; PDF — для выдачи листов.</p>
+      <p class="cmd-block-lead">Выгрузки в <code>Документы\NORDFOX\RevitViewPlace\exports</code>. Анализ — для проверки модели; <strong>Плоскости</strong> — визуальная проверка named planes; параметры спецификации — правка К.з.; PDF — для выдачи листов.</p>
     </header>
+    <section class="section" id="quick-toggles">
+      <div class="wrap">
+        <p class="section-kicker">Быстрые</p>
+        <h2>Контуры, М 1:N, отображение</h2>
+        <p class="lead-section">Панель <strong>Быстрые</strong> на ленте: три переключателя для активного листа / вида.</p>
+        <ul>
+          <li><strong>Контуры</strong> — native пузырьки разрезов и ГОСТ-штрихи на viewport листа.</li>
+          <li><strong>М 1:N</strong> — вторая строка масштаба на подписях. Смена 1:N — «Масштаб вида».</li>
+          <li><strong>Отображение вида</strong> — каркас ↔ плоские цвета на выбранном виде (шаблон unlock только на виде; изометрию не трогает).</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" id="named-plane-overlay">
+      <div class="wrap">
+        <p class="section-kicker">Анализ</p>
+        <h2>Плоскости</h2>
+        <p class="lead-section">Временные линии и подписи именованных опорных плоскостей на <strong>одном активном виде</strong> (не на всём листе). Перед постановкой размеров нажмите <strong>Скрыть</strong>.</p>
+        <ol class="steps">
+          <li>Откройте вид модуля или на листе выделите нужный viewport.</li>
+          <li><strong>NORDFOX → Анализ → Плоскости</strong>.</li>
+          <li>Отметьте группы (по умолчанию <code>obolochka</code>) → <strong>Показать</strong>.</li>
+          <li>Проверьте flush к кромке → <strong>Скрыть</strong> (иначе линии мешают размерам).</li>
+        </ol>
+      </div>
+    </section>
     <section class="section" id="analyze-views">
       <div class="wrap">
         <p class="section-kicker">Анализ</p>
@@ -1014,7 +1067,8 @@
         <ol class="steps">
           <li>Откройте проект с листами.</li>
           <li><strong>NORDFOX → Анализ → Экспорт PDF</strong>.</li>
-          <li>Выберите листы и режим (по файлу на лист и/или альбом) → экспорт.</li>
+          <li>Отметьте нужные листы (кнопки «Все» / «Снять»), папку и режим (по файлу на лист и/или альбом) → экспорт.</li>
+          <li>Во время пакета видно окно прогресса; <strong>Остановить</strong> прерывает после текущего листа.</li>
         </ol>
         <div class="callout" style="margin-top: 16px;">
           <h4>PDF-принтеры (только Revit 2021)</h4>

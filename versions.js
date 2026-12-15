@@ -3,13 +3,14 @@
 // Годится https://disk.yandex.ru/d/… или https://disk.yandex.ru/i/…
 // Не годится https://disk.yandex.ru/client/disk/… — эту страницу видите только вы.
 // Новую сборку добавляйте первой строкой. current: true — у строк, которые ставить сейчас.
+// v0.3.5 ZIP уже в dist/; после выкладки на Диск — заменить href и current.
 window.NF_VERSIONS = [
   {
     date: "2026-12-09",
     version: "0.3.4",
     revit: "2022",
     current: true,
-    notes: "Экспорт PDF: выбор отдельных листов, окно прогресса и «Остановить» после текущего листа.",
+    notes: "Экспорт PDF: выбор листов, прогресс, «Остановить». (v0.3.5 — угол obolochka 1|2, оверлей «Плоскости», Быстрые: в dist, ссылку Диска добавить после «Поделиться».)",
     href: "https://disk.yandex.ru/d/wjZLoheDKTJNxQ"
   },
   {
