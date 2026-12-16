@@ -10,7 +10,7 @@ window.NF_VERSIONS = [
     version: "0.3.5",
     revit: "2022",
     current: true,
-    notes: "15.12: замечания Кристина/Валерия — подписи на листе, BindingLine, ProfilesCorner Back+закладные, Быстрые (контуры/М 1:N/отображение), позиции со спеки и узлы на лист, автонумерация a×b, оверлей плоскостей. Align+Lock — на странице КМД.",
+    notes: "0.3.5 (16.12 hotfix): без дублей подписей VP; шаблоны Рама/Разрезы не сдираются; BindingLine + soedinitel centr; группы размеров — мультивыбор. Ранее 15.12: подписи на листе, Быстрые, позиции/узлы, a×b, оверлей плоскостей, Align+Lock на КМД.",
     href: "https://disk.yandex.ru/d/HegW63gcod6WYQ"
   },
   {
@@ -18,7 +18,7 @@ window.NF_VERSIONS = [
     version: "0.3.5",
     revit: "2021",
     current: true,
-    notes: "Тот же пакет для Revit 2021.",
+    notes: "Тот же пакет для Revit 2021 (hotfix 16.12).",
     href: "https://disk.yandex.ru/d/UuaJZG49Abto6g"
   },
   {
