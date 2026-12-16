@@ -11,7 +11,7 @@ window.NF_VERSIONS = [
     revit: "2022",
     current: true,
     notes: "0.3.5 (16.12 hotfix): без дублей подписей VP; шаблоны Рама/Разрезы не сдираются; BindingLine + soedinitel centr; группы размеров — мультивыбор. Ранее 15.12: подписи на листе, Быстрые, позиции/узлы, a×b, оверлей плоскостей, Align+Lock на КМД.",
-    href: "https://disk.yandex.ru/d/HegW63gcod6WYQ"
+    href: "https://disk.yandex.ru/d/0hIs4qCATQkWqw"
   },
   {
     date: "2026-12-15",
@@ -19,7 +19,7 @@ window.NF_VERSIONS = [
     revit: "2021",
     current: true,
     notes: "Тот же пакет для Revit 2021 (hotfix 16.12).",
-    href: "https://disk.yandex.ru/d/UuaJZG49Abto6g"
+    href: "https://disk.yandex.ru/d/mulbLJRKo8zJvg"
   },
   {
     date: "2026-12-09",
