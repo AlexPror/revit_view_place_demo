@@ -10,7 +10,7 @@
 <body class="page-kmd">
 
   <header class="site-header">
-    <div class="pilot-banner">Пилот · Revit 2021/2022 · v0.3.5 (15.12.2026) · КМД + оформление + плоскости + параметры спецификации</div>
+    <div class="pilot-banner">Пилот · Revit 2021/2022 · v0.3.6 (18.12.2026) · КМД + оформление + плоскости + параметры спецификации</div>
     <nav class="site-nav">
       <div class="wrap site-nav-inner">
         <a class="site-brand" href="index.html">RevitViewPlace</a>
@@ -108,7 +108,7 @@
     <div class="wrap">
       <p class="section-kicker">Вся лента NORDFOX</p>
       <h2>Карта кнопок</h2>
-      <p class="lead-section">Все команды полного пакета v0.3.5. Панель <strong>КМ</strong> разобрана на странице <a href="km.html">КМ</a>; остальное — на этой.</p>
+      <p class="lead-section">Все команды полного пакета v0.3.6. Панель <strong>КМ</strong> разобрана на странице <a href="km.html">КМ</a>; остальное — на этой.</p>
       <div class="plane-diagram">
         <table>
           <thead>
@@ -201,14 +201,14 @@
               <td><a href="#spds">ниже</a></td>
             </tr>
             <tr>
-              <td>Выноски на узлах</td>
-              <td>Полки «Выноска» на листе узла из FSD, ширина по ступеням</td>
+              <td>Выноски</td>
+              <td>Палитра: Place tip→полка из FSD; раскладка; Выровнять = ровный шаг</td>
               <td><a href="#callouts">ниже</a></td>
             </tr>
             <tr>
-              <td>Палитра выносок</td>
-              <td>Раскладка по сторонам, тексты, список деталей</td>
-              <td><a href="#callouts-palette">ниже</a></td>
+              <td>Панель позиций</td>
+              <td>Позиции со спеки и «уз. N»: tip→полка; Align как у выносок</td>
+              <td><a href="#cmd-sheet-marks">ниже</a></td>
             </tr>
             <tr>
               <td>Модуль</td>
@@ -537,13 +537,13 @@
     <div class="wrap">
       <p class="section-kicker">Шаг 4 · после листов</p>
       <h2>Цепочки размеров КМД</h2>
-      <p class="lead-section">Отдельная команда на панели <strong>Правка видов</strong>. Работает на открытом виде модуля (не на листе). Нужны именованные плоскости в семействах. В группе можно выбрать одну деталь или <strong>Все детали</strong> (оболочка + закладные/шпоры/зацепы/икли/соединители/петли в одной цепи). Профили — отдельно. См. <a href="#planes">опорные плоскости</a>.</p>
+      <p class="lead-section">Отдельная команда на панели <strong>Правка видов</strong>. Работает на открытом виде модуля (не на листе). Нужны именованные плоскости в семействах. <strong>База (Host)</strong> — Оболочка или Профиль (паритет). <strong>Группы</strong> — мультивыбор (Все детали / закладные / …; «Профили» только при Host=Оболочка). См. <a href="#planes">опорные плоскости</a>.</p>
 
       <ol class="steps">
         <li>Откройте вид модуля (спереди / сбоку / сверху).</li>
         <li><strong>NORDFOX → Правка видов → Цепочка размеров</strong>.</li>
-        <li>Выберите режим: <strong>края</strong>, <strong>центры</strong> или <strong>от базы</strong>.</li>
-        <li>Укажите базовый элемент и сторону вида.</li>
+        <li>Выберите Host, группы и режим: <strong>края</strong>, <strong>центры</strong>, <strong>от базы</strong> или <strong>линия привязки</strong>.</li>
+        <li>Укажите сторону вида; в режиме «от базы» / «линия привязки» — клик по плоскости базы.</li>
         <li>При необходимости ограничьте тип детали (если в именах плоскостей задан тип).</li>
       </ol>
 
@@ -553,9 +553,10 @@
             <tr><th>Режим</th><th>Какие плоскости</th></tr>
           </thead>
           <tbody>
-            <tr><td>Края</td><td>Края базы и краёв деталей (top / bottom / left / right)</td></tr>
-            <tr><td>Центры</td><td>Края базы + центровые плоскости деталей (… centr)</td></tr>
-            <tr><td>От базы</td><td>Выбранный край базы + центровые плоскости деталей</td></tr>
+            <tr><td>Края</td><td>Концы Host + края выбранных групп (top / bottom / left / right)</td></tr>
+            <tr><td>Центры</td><td>Концы Host + центровые плоскости деталей (… centr)</td></tr>
+            <tr><td>От базы</td><td>Клик базы + центры деталей; вынос (i+1)×2×H×Scale</td></tr>
+            <tr><td>Линия привязки</td><td>Клик базы + zak/soedinitel … centr / iklya top (отдельно от «От базы»)</td></tr>
           </tbody>
         </table>
       </div>
@@ -707,7 +708,7 @@
     <header class="cmd-block-head">
       <p class="cmd-block-kicker">NORDFOX → Оформление</p>
       <p class="cmd-block-title">Панель «Оформление»</p>
-      <p class="cmd-block-lead">Знак ориентации панели на листе. Кнопки выносок на узлах (полки с текстом из FSD) лежат на этой же панели и описаны в отдельном блоке ниже.</p>
+      <p class="cmd-block-lead">Знак ориентации, <strong>Выноски</strong> и <strong>Панель позиций</strong> — на этой панели. Выноски и позиции описаны ниже.</p>
     </header>
     <section class="section" id="spds">
       <div class="wrap">
@@ -722,11 +723,19 @@
     </section>
   </div>
 
+  <div class="cmd-block cmd-block-sheet-marks" id="cmd-sheet-marks">
+    <header class="cmd-block-head">
+      <p class="cmd-block-kicker">NORDFOX → Оформление → Панель позиций</p>
+      <p class="cmd-block-title">Панель позиций</p>
+      <p class="cmd-block-lead">Табы <strong>Позиции</strong> (спека) и <strong>Узлы</strong> («уз. N / л. …»). На активном <strong>листе</strong>: Ставить → клик остриё → клик полка. <strong>Выровнять</strong> — тот же контракт, что у выносок: кромка±отступ, ровный шаг, tip-lock. Не путать с выносками FSD.</p>
+    </header>
+  </div>
+
   <div class="cmd-block cmd-block-callouts" id="cmd-callouts">
     <header class="cmd-block-head">
-      <p class="cmd-block-kicker">NORDFOX → Оформление → Выноски на узлах · Палитра выносок</p>
+      <p class="cmd-block-kicker">NORDFOX → Оформление → Выноски</p>
       <p class="cmd-block-title">Выноски на узлах</p>
-      <p class="cmd-block-lead">Плагин ставит на лист узла семейство «Выноска» (полка с текстом и стрелка к детали), берёт текст из <code>FSD_Артикул</code> и <code>FSD_Примечание</code> и сам подбирает ширину полки под текст. Положение полок и стрелок проектировщик при необходимости дорабатывает руками.</p>
+      <p class="cmd-block-lead">Одна кнопка <strong>Выноски</strong> → палитра: таб <strong>Список</strong> (ручной tip→полка из FSD) и таб <strong>Раскладка</strong> (отступ, шаг, собрать, <strong>Выровнять</strong>). «Выровнять»: выделить ≥2 полки → клик у кромки viewport → линия кромка±отступ и <strong>ровный шаг</strong> между полками; остриё не двигается. Не путать с <strong>Панелью позиций</strong> (Поз. / «уз. N»).</p>
     </header>
 
     <section class="section" id="callouts">
@@ -807,6 +816,7 @@
               <tr><td><strong>Отступ от вида, мм</strong></td><td>Расстояние от кромки viewport до полки: 4–40, по умолчанию 8.</td></tr>
               <tr><td><strong>Шаг полок, мм</strong></td><td>Расстояние между полками вдоль стороны: 14–60, по умолчанию 28.</td></tr>
               <tr><td><strong>Применить раскладку</strong></td><td>Переставляет уже стоящие выноски вида по выбранной стороне, отступу и шагу; пересчитывает концы стрелок.</td></tr>
+              <tr><td><strong>Выровнять</strong></td><td>≥2 полки → клик у кромки VP: столбик/ряд на кромка±отступ, между полками ровно «Шаг» мм; tip-lock.</td></tr>
               <tr><td><strong>Обновить тексты</strong></td><td>Дозаполняет пустые FSD из каталога и переписывает текст полок, у которых он не правился руками (<a href="#callouts-text">см. ниже</a>). Ступень ширины пересчитывается под новый текст.</td></tr>
               <tr><td><strong>Список деталей</strong> и галочки, <strong>Все</strong></td><td>Список типов деталей вида. Отметьте нужные и нажмите «Поставить выбранные».</td></tr>
               <tr><td><strong>Поставить выбранные</strong></td><td>Ставит выноски только для отмеченных типов. Если ничего не отмечено, сообщит об этом и ничего не поставит.</td></tr>
