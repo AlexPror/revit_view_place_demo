@@ -6,10 +6,26 @@
 // После выкладки ZIP на Диск — вставить href. Пока href пустой — кнопка «Скачать» скрыта/неактивна в UI.
 window.NF_VERSIONS = [
   {
+    date: "2026-12-18",
+    version: "0.3.6",
+    revit: "2022",
+    current: true,
+    notes: "0.3.6: размеры Host×группы (угол FromBase/BindingLine, junk&lt;8мм, profil fallback); Панель позиций + Выноски — Place tip→полка, Выровнять = ровный шаг (tip-lock). После выкладки ZIP на Диск — вставить href.",
+    href: ""
+  },
+  {
+    date: "2026-12-18",
+    version: "0.3.6",
+    revit: "2021",
+    current: true,
+    notes: "Тот же пакет для Revit 2021.",
+    href: ""
+  },
+  {
     date: "2026-12-15",
     version: "0.3.5",
     revit: "2022",
-    current: true,
+    current: false,
     notes: "0.3.5 (16.12 hotfix): без дублей подписей VP; шаблоны Рама/Разрезы не сдираются; BindingLine + soedinitel centr; группы размеров — мультивыбор. Ранее 15.12: подписи на листе, Быстрые, позиции/узлы, a×b, оверлей плоскостей, Align+Lock на КМД.",
     href: "https://disk.yandex.ru/d/0hIs4qCATQkWqw"
   },
@@ -17,7 +33,7 @@ window.NF_VERSIONS = [
     date: "2026-12-15",
     version: "0.3.5",
     revit: "2021",
-    current: true,
+    current: false,
     notes: "Тот же пакет для Revit 2021 (hotfix 16.12).",
     href: "https://disk.yandex.ru/d/mulbLJRKo8zJvg"
   },
