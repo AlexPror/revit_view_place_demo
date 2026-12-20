@@ -10,8 +10,8 @@ window.NF_VERSIONS = [
     version: "0.3.6",
     revit: "2022",
     current: true,
-    notes: "0.3.6: размеры Host×группы (угол FromBase/BindingLine, junk&lt;8мм, profil fallback); Панель позиций + Выноски — Place tip→полка, Выровнять = ровный шаг (tip-lock). После выкладки ZIP на Диск — вставить href.",
-    href: ""
+    notes: "0.3.6: размеры Host×группы (угол FromBase/BindingLine, junk&lt;8мм, profil fallback); Панель позиций + Выноски — Place tip→полка, Выровнять = ровный шаг (tip-lock).",
+    href: "https://disk.yandex.ru/d/UvllLDCcxT1edQ"
   },
   {
     date: "2026-12-18",
@@ -19,7 +19,7 @@ window.NF_VERSIONS = [
     revit: "2021",
     current: true,
     notes: "Тот же пакет для Revit 2021.",
-    href: ""
+    href: "https://disk.yandex.ru/d/IuDiFAC8GkxynQ"
   },
   {
     date: "2026-12-15",
